@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Teaching Ocean Management",
   "version": "1.0",
-  "description": "리딩오션 용천점 원생 관리 및 도서 동기화 시스템",
+  "description": "티칭오션 관리보조 시스템",
   "action": {
     "default_popup": "popup.html"
   },
@@ -14,5 +14,11 @@
   "host_permissions": [
     "http://*/*",
     "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
   ]
 }
