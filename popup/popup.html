@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeachingOcean Student</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div id="bookSearchBusyOverlay" class="popup-busy-overlay" style="display: none;" aria-hidden="true">
+    <p class="popup-busy-text">탐색중..</p>
+  </div>
+  <div class="container">
+    <header class="header" style="text-align: center;">
+      <h1>티칭오션 학생관리 확장프로그램</h1>
+    </header>
+    <main class="main">
+      <div id="bookSearchSection" class="book-search-section">
+        <button id="bookSearchBtn" class="btn btn-secondary">책 종류 갱신</button>
+        <p id="bookSearchDone" class="done-text" style="display: none;"></p>
+        <p id="bookSearchError" class="error-text" style="display: none;"></p>
+      </div>
+      <!-- <div id="studentSearchSection" class="book-search-section">
+        <button id="studentSearchBtn" class="btn btn-secondary">학생 데이터 갱신<br />(새로고침 후 권장)</button>
+        <p id="studentSearchDone" class="done-text" style="display: none;"></p>
+        <p id="studentSearchError" class="error-text" style="display: none;"></p>
+      </div> -->
+      <div id="progressSection" class="book-search-section">
+        <button id="openBookProgressBtn" class="btn">책 진행상황</button>
+        <p id="progressError" class="error-text" style="display: none;"></p>
+      </div>
+    </main>
+    <footer class="footer">
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

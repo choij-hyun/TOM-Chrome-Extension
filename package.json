@@ -1,0 +1,15 @@
+{
+  "name": "teachingocean-student",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "dependencies": {
+    "history-events": "^1.0.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.37",
+    "esbuild": "^0.27.4"
+  }
+}

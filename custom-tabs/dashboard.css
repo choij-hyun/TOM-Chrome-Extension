@@ -1,0 +1,1827 @@
+/* ── 색상 변수 ── */
+
+:root {
+  --color-red-400: oklch(70.4% .191 22.216);
+  --color-red-500: oklch(63.7% .237 25.331);
+  --color-orange-400: oklch(75% .183 55.934);
+  --color-orange-500: oklch(70.5% .213 47.604);
+  --color-amber-300: oklch(87.9% .169 91.605);
+  --color-amber-400: oklch(82.8% .189 84.429);
+  --color-amber-500: oklch(76.9% .188 70.08);
+  --color-amber-600: oklch(66.6% .179 58.318);
+  --color-yellow-400: oklch(85.2% .199 91.936);
+  --color-yellow-500: oklch(79.5% .184 86.047);
+  --color-lime-500: oklch(76.8% .233 130.85);
+  --color-green-400: oklch(79.2% .209 151.711);
+  --color-green-500: oklch(72.3% .219 149.579);
+  --color-teal-300: oklch(85.5% .138 181.071);
+  --color-teal-400: oklch(77.7% .152 181.912);
+  --color-teal-500: oklch(70.4% .14 182.503);
+  --color-teal-600: oklch(60% .118 184.704);
+  --color-cyan-400: oklch(78.9% .154 211.53);
+  --color-cyan-500: oklch(71.5% .143 215.221);
+  --color-sky-300: oklch(82.8% .111 230.318);
+  --color-sky-400: oklch(74.6% .16 232.661);
+  --color-sky-500: oklch(68.5% .169 237.323);
+  --color-sky-600: oklch(58.8% .158 241.966);
+  --color-blue-300: oklch(80.9% .105 251.813);
+  --color-blue-400: oklch(70.7% .165 254.624);
+  --color-blue-500: oklch(62.3% .214 259.815);
+  --color-blue-700: oklch(48.8% .243 264.376);
+  --color-indigo-300: oklch(78.5% .115 274.713);
+  --color-indigo-400: oklch(67.3% .182 276.935);
+  --color-indigo-500: oklch(58.5% .233 277.117);
+  --color-violet-500: oklch(60.6% .25 292.717);
+  --color-purple-300: oklch(82.7% .119 306.383);
+  --color-purple-400: oklch(71.4% .203 305.504);
+  --color-purple-500: oklch(62.7% .265 303.9);
+  --color-purple-600: oklch(55.8% .288 302.321);
+  --color-fuchsia-300: oklch(83.3% .145 321.434);
+  --color-fuchsia-400: oklch(74% .238 322.16);
+  --color-pink-400: oklch(71.8% .202 349.761);
+  --color-pink-500: oklch(65.6% .241 354.308);
+  --color-rose-50: oklch(96.9% .015 12.422);
+  --color-rose-200: oklch(89.2% .058 10.001);
+  --color-rose-300: oklch(81% .117 11.638);
+  --color-rose-400: oklch(71.2% .194 13.428);
+  --color-rose-500: oklch(64.5% .246 16.439);
+  --color-gray-50: oklch(98.5% .002 247.839);
+  --color-gray-100: oklch(96.7% .003 264.542);
+  --color-gray-200: oklch(92.8% .006 264.531);
+  --color-gray-300: oklch(87.2% .01 258.338);
+  --ui-color-neutral-400: oklch(70.4% 0.04 256.788);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* ── 헤더 ── */
+
+.page-header {
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.page-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ── 메인 ── */
+
+.page-main {
+  padding: 24px;
+}
+
+/* ── 상태 메시지 ── */
+
+.loading-msg {
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.error-msg {
+  font-size: 14px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+/* ── 탭 바 ── */
+
+.tab-bar {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+  color: #111827;
+}
+
+.tab-btn.active {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+}
+
+/* ── main-content ── */
+
+.main-content {
+  min-height: 200px;
+}
+
+.content-empty-msg,
+.content-loading-msg {
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+/* ── 책 페이지 검색 ── */
+
+.books-page-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.books-search-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.books-page-search-type-select {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  transition: border-color 0.15s;
+}
+
+.books-page-search-type-select:focus {
+  border-color: #6366f1;
+}
+
+.books-page-search-input {
+  flex: 1;
+  min-width: 160px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.books-page-search-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.books-page-sort-select,
+.books-page-filter-select {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.books-page-sort-select:focus,
+.books-page-filter-select:focus {
+  border-color: #6366f1;
+}
+
+.books-page-count {
+  font-size: 12px;
+  color: #6b7280;
+  padding: 2px 0;
+}
+
+.books-page-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── 책 목록 컨테이너 ── */
+
+.book-list-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.book-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* ── 책 카드 ── */
+
+.book-card {
+  width: 160px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 책 표지 이미지 ── */
+
+.book-cover {
+  width: 100%;
+  height: 200px;
+  /* object-fit: cover; */
+  display: block;
+  background: #e5e7eb;
+}
+
+/* ── 책 정보 ── */
+
+.book-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* flex: 1; */
+}
+
+.book-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.book-meta {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-badge {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.badge-level,
+.badge-difficulty {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge-level {
+  background: #dbeafe;
+  color: white;
+}
+
+.badge-difficulty {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ── 유저 목록 ── */
+
+.user-list {
+  overflow-y: auto;
+  border-top: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.user-list::-webkit-scrollbar-track {
+  cursor: pointer;
+}
+
+.user-list::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.user-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+}
+
+.user-item-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.user-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+}
+
+.user-name-inner {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.user-name-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.user-old-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-phone {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  margin-left: 2px;
+}
+
+.user-first-level {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.user-joined {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.user-tags {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.user-tags-setting-icon {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.user-tags-setting-icon:hover {
+  opacity: 1;
+}
+
+.tag-grade,
+.tag-level,
+.tag-state {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.tag-state {
+  color: #1f2937;
+}
+
+/* ── state 기준 flex 컨테이너 ── */
+
+/* ── 학생 목록 (main-content 내부) ── */
+
+.student-list-wrap {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ── 학생 뷰 컨테이너 ── */
+
+.student-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── 상단 컨트롤 영역 ── */
+
+.student-search-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fefcff;
+  border: 1px solid #f0e6ff;
+  border-radius: 8px;
+  max-width: 700px;
+}
+
+/* ── 하단 리스트 행 ── */
+
+/* ── 학생 검색 패널 (user-list-section과 동일한 flex 규칙 적용) ── */
+
+.user-list-section-header.student-search-header {
+  color: #6b21a8;
+  background: #f3e8ff;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.search-type-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  background: #fefcff;
+  color: #9333ea;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-type-btn.active {
+  background: #a855f7;
+  color: #fff;
+  border-color: #a855f7;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 10px;
+  font-size: 13px;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  outline: none;
+  color: #1f2937;
+  background: #fefcff;
+}
+
+.search-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 2px #f3e8ff;
+}
+
+.active-only-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  background: #fefcff;
+  color: #9333ea;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.active-only-btn.on {
+  background: #16a34a;
+  color: #fff;
+  border-color: #16a34a;
+}
+
+.sort-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sort-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  background: #fefcff;
+  color: #9333ea;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sort-btn.active {
+  background: #a855f7;
+  color: #fff;
+  border-color: #a855f7;
+}
+
+.student-search-count {
+  font-size: 11px;
+  color: #6b7280;
+  padding: 2px 4px;
+}
+
+.student-search-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.user-list-by-state {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.user-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  max-width: 220px;
+  height: 580px;
+}
+
+.user-list-section .user-list {
+  flex: 1;
+  min-height: 0;
+}
+
+.user-list-section-header {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 0;
+}
+
+.user-list-section.state-pending .user-list-section-header {
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.user-list-section.state-active .user-list-section-header {
+  color: #166534;
+  background: #d1fae5;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.user-list-section.state-other .user-list-section-header {
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.tag-state.state-pending {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tag-state.state-active {
+  background: #d1fae5;
+  color: #166534;
+}
+
+.tag-state.state-inactive {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.tag-state.state-unknown {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* ── user-item 인터랙션 ── */
+
+.user-item {
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-item:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.user-item.selected {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.user-item.selected .user-name-text {
+  color: #1d4ed8;
+}
+
+.user-item.selected .user-item-header {
+  border-bottom-color: #bfdbfe;
+}
+
+/* ── 학생 상세 뷰 ── */
+
+.student-detail-content-wrap {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin-top: 12px;
+}
+
+.student-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── 상세 헤더 ── */
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.detail-header-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.detail-header-phone {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.detail-header-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── 읽은 책 섹션 ── */
+
+.books-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.books-main-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* ── 왼쪽: 현재 읽는 책 ── */
+
+.books-recommend-root {
+  min-height: 80px;
+}
+
+.books-recommend-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.books-recommend-banner[hidden] {
+  display: none !important;
+}
+
+.books-recommend-banner--info {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.books-recommend-banner--warn {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.books-recommend-banner--error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.books-left-card--empty .book-title {
+  color: #94a3b8;
+}
+
+.book-cover--placeholder {
+  min-width: 72px;
+  min-height: 96px;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.books-left-panel {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.books-left-header {
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.books-left-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.books-left-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.books-left-cards-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.books-left-card-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* flex: 1 은 flex-basis: 0 이라 한 줄에 전부 들어가게만 줄어들고 wrap 이 일어나지 않음 */
+  flex: 0 1 auto;
+}
+
+.books-left-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.books-left-cards-row .books-left-card {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.books-left-group-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+
+.books-left-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── 오른쪽 패널: 책 추가 + 읽은 책 ── */
+
+.books-right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── 책 추가 패널 ── */
+
+.books-add-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 10px;
+}
+
+.books-add-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7e22ce;
+}
+
+.books-add-search {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+}
+
+.books-search-result-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  /* width: 280px; */
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.books-search-result-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.books-search-result-list::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.books-search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.1s;
+}
+
+.books-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.books-search-result-item:hover {
+  background: #f0f9ff;
+}
+
+.books-search-result-item-loading {
+  background: #f0f9ff;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.books-search-result-item-loading .books-result-title::after {
+  content: ' 추가 중...';
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.books-add-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 6px;
+}
+
+.books-result-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.books-result-meta {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.books-search-result-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.books-add-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 10px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #1f2937;
+}
+
+.books-add-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 2px #f3e8ff;
+}
+
+.books-add-btn {
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: #a855f7;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.books-add-btn:hover {
+  background: #9333ea;
+}
+
+/* ── 읽은 책 목록 ── */
+
+.books-read-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.books-read-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.books-read-search-input {
+  flex: 1;
+  padding: 5px 10px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #1f2937;
+}
+
+.books-read-search-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 2px #f3e8ff;
+}
+
+.books-read-split {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.books-read-search-column,
+.books-read-all-column {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+}
+
+.books-read-search-label,
+.books-read-all-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.books-read-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 60px;
+  max-height: 800px;
+  overflow-y: auto;
+}
+
+.books-read-load-more {
+  margin-top: 8px;
+  align-self: stretch;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7e22ce;
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.books-read-load-more:hover:not(:disabled) {
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+}
+
+.books-read-load-more:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.books-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.books-filter-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.books-filter-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e9d5ff;
+  border-radius: 6px;
+  background: #fefcff;
+  color: #9333ea;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.books-filter-btn.active {
+  background: #a855f7;
+  color: #fff;
+  border-color: #a855f7;
+}
+
+.books-read-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 800px;
+  overflow-y: auto;
+}
+
+.books-read-list-loading,
+.books-read-list-empty {
+  padding: 16px;
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.books-loading-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: books-spinner 0.8s linear infinite;
+}
+
+@keyframes books-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.books-read-list-error {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.books-retry-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.books-retry-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.book-read-item {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.book-read-item:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.book-read-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.book-read-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.35;
+  white-space: wrap;
+  overflow: hidden;
+  /* text-overflow: ellipsis; */
+}
+
+.book-read-author {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-read-publisher {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-category {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.badge-category-literature {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.badge-category-nonliterature {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.book-read-date {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.book-read-badges-meta {
+  margin-top: 4px;
+}
+
+.book-read-badges-meta .book-read-badges-tags {
+  flex: none;
+}
+
+.badge-read-date {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-book-progress {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge-book-progress-reading {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.badge-book-progress-writing {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.badge-book-progress-done {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.book-read-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.book-read-badges-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.book-read-setting-icon {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.75;
+  object-fit: contain;
+}
+
+.book-read-setting-icon:hover {
+  opacity: 1;
+}
+
+/* ── 책 미리보기 모달 ── */
+
+.book-cover-clickable {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.book-cover-clickable:hover {
+  opacity: 0.82;
+}
+
+.book-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.book-preview-modal {
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  max-width: 860px;
+  height: calc(100vh - 40px);
+  max-height: 920px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 헤더 */
+.book-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.book-preview-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.book-preview-close-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+}
+
+.book-preview-close-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* 책 정보 바 */
+.book-preview-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  flex-shrink: 0;
+}
+
+.book-preview-file-change-wrap {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.book-preview-file-change-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  background: #4b5563;
+  color: #f9fafb;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-preview-file-change-btn:hover {
+  background: #6b7280;
+}
+
+.book-preview-download-wrap {
+  flex-shrink: 0;
+}
+
+.book-preview-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-preview-download-btn:hover {
+  background: #1d4ed8;
+}
+
+.book-preview-thumb {
+  width: 52px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  display: block;
+}
+
+.book-preview-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.book-preview-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.book-preview-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.book-preview-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.book-preview-meta-label {
+  color: #9ca3af;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.book-preview-meta-value {
+  color: #374151;
+}
+
+/* PDF 뷰어 */
+.book-preview-pdf-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #525659;
+}
+
+.book-preview-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.book-preview-pdf-status {
+  margin: auto;
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.book-preview-pdf-status-error {
+  color: #fca5a5;
+}
+
+.book-preview-upload-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  padding: 24px;
+}
+
+.book-preview-upload-label {
+  color: #d1d5db;
+  font-size: 14px;
+  margin: 0;
+  text-align: center;
+}
+
+.book-preview-upload-input {
+  display: none;
+}
+
+.book-preview-upload-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #4b5563;
+  color: #f9fafb;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-preview-upload-btn:hover {
+  background: #6b7280;
+}
+
+.book-preview-upload-filename {
+  color: #9ca3af;
+  font-size: 13px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-preview-upload-submit {
+  padding: 8px 24px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-preview-upload-submit:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.book-preview-upload-submit:disabled {
+  background: #374151;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.book-preview-upload-status {
+  font-size: 13px;
+  color: #9ca3af;
+  min-height: 18px;
+}
+
+.book-preview-upload-status-success {
+  color: #86efac;
+}
+
+.book-preview-upload-status-error {
+  color: #fca5a5;
+}
+
+.book-preview-upload-refresh {
+  padding: 7px 20px;
+  background: #374151;
+  color: #d1d5db;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-preview-upload-refresh:hover {
+  background: #4b5563;
+}
+
+.books-recommend-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ── 설정 모달 (시작 레벨 / 읽은 책 등) ── */
+
+.setting-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.setting-modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  width: 280px;
+}
+
+.setting-modal-header {
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.setting-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setting-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.setting-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  min-width: 64px;
+}
+
+.setting-level-reset {
+  width: 16px;
+  height: 16px;
+}
+
+.setting-level-reset-row {
+  align-items: center;
+}
+
+.setting-level-reset-row .setting-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.setting-level-reset-row .setting-level-reset {
+  margin: 0;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.setting-level-reset-row .setting-level-reset-text {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
+}
+
+.setting-select,
+.setting-input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.setting-input {
+  cursor: text;
+}
+
+.setting-select:focus,
+.setting-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.setting-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.setting-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.setting-footer-right {
+  display: flex;
+  gap: 8px;
+}
+
+.setting-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+.setting-cancel {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.setting-cancel:hover {
+  background: #e5e7eb;
+}
+
+.setting-save {
+  background: #6366f1;
+  color: #fff;
+}
+
+.setting-save:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+.setting-save:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.setting-delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.setting-delete:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.setting-delete:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

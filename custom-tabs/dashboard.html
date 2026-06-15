@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전체 진행상황</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <header class="page-header">
+    <h1>대시보드</h1>
+  </header>
+  <main class="page-main">
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="students">학생 목록</button>
+      <button class="tab-btn" data-tab="books">책 목록</button>
+    </nav>
+    <div id="main-content" class="main-content">
+      <p id="loadingMsg" class="loading-msg">불러오는 중...</p>
+      <p id="errorMsg" class="error-msg" style="display: none;"></p>
+    </div>
+  </main>
+  <script src="../shared/api-config.js"></script>
+  <script src="dashboard-util.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="dashboard-student.js"></script>
+  <script src="dashboard-book.js"></script>
+</body>
+
+</html>

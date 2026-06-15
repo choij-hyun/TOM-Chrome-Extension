@@ -1,0 +1,8 @@
+tbody.teaching-ocean-ready {
+  border: 3px solid #ffa500;
+  user-select: none;
+}
+
+tbody.teaching-ocean-ready tr:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}

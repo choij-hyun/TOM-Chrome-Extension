@@ -1,24 +1,79 @@
 {
   "manifest_version": 3,
-  "name": "Teaching Ocean Management",
-  "version": "1.0",
-  "description": "티칭오션 관리보조 시스템",
+  "name": "TeachingOcean Student",
+  "version": "1.0.0",
+  "description": "TOM 교수용 크롬 확장프로그램",
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup/popup.html",
+    "default_title": "TeachingOcean Student"
   },
-  "permissions": [
-    "activeTab",
-    "scripting",
-    "storage"
-  ],
-  "host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"]
+      "matches": [
+        "https://www.teachingocean.co.kr/*"
+      ],
+      "js": [
+        "shared/no-console.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.teachingocean.co.kr/*"
+      ],
+      "js": [
+        "build/content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.teachingocean.co.kr/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "src/books-content.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.teachingocean.co.kr/*"
+      ],
+      "js": [
+        "src/students-content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "windows",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.teachingocean.co.kr/*",
+    "https://43.203.54.80.nip.io/*",
+    "http://localhost:8081/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "build/injected/injected.js",
+        "src/books-injected.js",
+        "src/students-injected.js"
+      ],
+      "matches": [
+        "https://www.teachingocean.co.kr/*"
+      ]
     }
   ]
 }

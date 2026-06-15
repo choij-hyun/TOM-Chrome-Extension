@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "typeRoots": ["node_modules/@types"],
+    "types": ["chrome"],
+    "lib": ["ES2020", "DOM"]
+  },
+  "include": ["src/**/*", "popup/**/*", "shared/**/*", "background.js", "build.js"]
+}
